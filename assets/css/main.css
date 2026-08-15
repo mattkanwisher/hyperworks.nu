@@ -440,8 +440,7 @@ main.is-home {
   position: relative;
   overflow: hidden;
   padding: clamp(2.75rem, 6vw, 5rem) 0 clamp(1.75rem, 3vw, 2.5rem);
-  margin-bottom: clamp(2rem, 4vw, 3rem);
-  border-bottom: 1px solid var(--hairline);
+  margin-bottom: clamp(1rem, 2vw, 1.75rem);
 }
 
 /* Dot grid, faded out toward the bottom right */
@@ -568,32 +567,6 @@ main.is-home {
   font-size: var(--t-xs);
   letter-spacing: 0.02em;
   color: var(--text-3);
-}
-
-.hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1.35rem;
-}
-
-.hero-meta a {
-  padding: 0.35rem 0.8rem;
-  border-radius: var(--r-full);
-  border: 1px solid var(--hairline);
-  background: rgba(255, 255, 255, 0.02);
-  font-size: var(--t-sm);
-  color: var(--text-2);
-  text-decoration: none;
-  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
-    background var(--dur) var(--ease), transform var(--dur) var(--ease);
-}
-
-.hero-meta a:hover {
-  color: var(--text);
-  border-color: var(--accent-ring);
-  background: var(--accent-soft);
-  transform: translateY(-1px);
 }
 
 /* ---------- Section headings ---------- */
@@ -2190,12 +2163,30 @@ a.card:hover {
   color: var(--accent-bright);
 }
 
+/* Pill links (moved down from the hero) */
 .footer-social {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 1.1rem;
-  font-family: var(--mono);
-  font-size: var(--t-xs);
+  gap: 0.5rem;
+}
+
+.footer-social a {
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--r-full);
+  border: 1px solid var(--hairline);
+  background: rgba(255, 255, 255, 0.02);
+  font-size: var(--t-sm);
+  color: var(--text-2);
+  text-decoration: none;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+    background var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.footer-social a:hover {
+  color: var(--text);
+  border-color: var(--accent-ring);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
 }
 
 /* ---------- Motion preferences ---------- */
@@ -2217,7 +2208,7 @@ a.card:hover {
   .oss-card:hover,
   a.card:hover,
   .btn:hover,
-  .hero-meta a:hover {
+  .footer-social a:hover {
     transform: none;
   }
 
