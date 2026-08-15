@@ -297,14 +297,11 @@ main {
 }
 
 /* ---------- Header ---------- */
+/* Scrolls away with the page — no sticky bar */
 .site-header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 20;
   border-bottom: 1px solid var(--hairline);
-  background: color-mix(in srgb, var(--bg) 78%, transparent);
-  backdrop-filter: saturate(150%) blur(14px);
-  -webkit-backdrop-filter: saturate(150%) blur(14px);
 }
 
 .site-header .inner {
