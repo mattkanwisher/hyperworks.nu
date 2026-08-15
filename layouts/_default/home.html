@@ -92,7 +92,7 @@
   {{ if site.Params.writingCards }}
   <div class="rail-shell">
     <ul class="card-rail">
-      {{ range first 8 $rest }}
+      {{ range first 2 $rest }}
       {{ $post := . }}
       <li>
         <a class="post-tile" href="{{ $post.RelPermalink }}">
@@ -116,17 +116,25 @@
   </div>
   {{ else }}
   <ul class="index-list">
-    {{ range first 4 $rest }}
-    <li>
-      <a href="{{ .RelPermalink }}">
-        <span class="index-date">{{ .Date.Format "2006 · Jan 02" }}</span>
-        <span class="index-title">{{ .Title }}</span>
-        {{ with .Params.tags }}<span class="index-meta">{{ index . 0 }}</span>{{ end }}
+    {{ range $i, $post := first 2 $rest }}
+    {{/* The runner-up post carries a thumbnail; the rest stay text rows */}}
+    {{ $withThumb := and (eq $i 0) $post.Params.image }}
+    <li{{ if $withThumb }} class="index-row-media"{{ end }}>
+      <a href="{{ $post.RelPermalink }}">
+        <span class="index-date">{{ $post.Date.Format "2006 · Jan 02" }}</span>
+        {{ if $withThumb }}
+        <span class="index-thumb">
+          <img src="{{ $post.Params.image }}" alt="{{ with $post.Params.image_alt }}{{ . }}{{ else }}Thumbnail for {{ $post.Title }}{{ end }}" width="320" height="180" loading="lazy" decoding="async">
+        </span>
+        {{ end }}
+        <span class="index-title">{{ $post.Title }}</span>
+        {{ with $post.Params.tags }}<span class="index-meta">{{ index . 0 }}</span>{{ end }}
       </a>
     </li>
     {{ end }}
   </ul>
   {{ end }}
+  <p class="home-more-link"><a href="{{ "blog/" | relURL }}">All {{ len $posts }} posts →</a></p>
   {{ end }}
 
   </section>

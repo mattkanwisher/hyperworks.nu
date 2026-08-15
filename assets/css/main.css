@@ -97,14 +97,21 @@ body {
   text-rendering: optimizeLegibility;
   font-feature-settings: "cv11", "ss01";
 
-  /* Ambient depth so the dark canvas isn't flat. Fixed attachment keeps the
-     glow anchored to the viewport without a full-page composited layer. */
+  /* Texture and ambient depth. Film grain everywhere, plus large soft shapes
+     that drift past as you scroll — no straight lines, so nothing competes
+     with the page's own hairlines. */
   background:
-    radial-gradient(90rem 40rem at 18% -10%, rgba(126, 166, 255, 0.07), transparent 60%),
-    radial-gradient(70rem 34rem at 92% -4%, rgba(255, 255, 255, 0.03), transparent 62%),
-    linear-gradient(180deg, #0d0f13 0%, var(--bg) 40%, var(--bg-deep) 100%);
-  background-attachment: fixed;
-  background-repeat: no-repeat;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='0.05'/%3E%3C/svg%3E")
+      repeat 0 0 / 220px 220px,
+    radial-gradient(62rem 42rem at 14% 4%, rgba(126, 166, 255, 0.08), transparent 62%) no-repeat,
+    radial-gradient(46rem 34rem at 94% 16%, rgba(255, 255, 255, 0.032), transparent 60%) no-repeat,
+    radial-gradient(54rem 40rem at 4% 48%, rgba(126, 166, 255, 0.055), transparent 60%) no-repeat,
+    radial-gradient(44rem 34rem at 96% 74%, rgba(148, 132, 255, 0.05), transparent 62%) no-repeat,
+    radial-gradient(50rem 36rem at 22% 96%, rgba(126, 166, 255, 0.045), transparent 62%) no-repeat,
+    linear-gradient(180deg, #0d0f13 0%, var(--bg) 40%, var(--bg-deep) 100%) no-repeat;
+  /* Grain and the base wash stay put; the shapes are anchored to the document
+     so different ones come into view as the page scrolls. */
+  background-attachment: fixed, scroll, scroll, scroll, scroll, scroll, fixed;
   background-color: var(--bg);
 }
 
@@ -964,6 +971,51 @@ a.card:hover {
   .index-meta {
     text-align: right;
   }
+}
+
+/* One row in the list carries a thumbnail (the runner-up post on the home
+   page). Its own grid track so the other rows keep their alignment. */
+.index-row-media a {
+  grid-template-areas:
+    "date"
+    "thumb"
+    "title"
+    "meta";
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+@media (min-width: 620px) {
+  .index-row-media a {
+    grid-template-columns: 7.5rem 168px minmax(0, 1fr) auto;
+    grid-template-areas: "date thumb title meta";
+    align-items: center;
+  }
+}
+
+.index-thumb {
+  grid-area: thumb;
+  display: block;
+  max-width: 260px;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+
+.index-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.92;
+  transition: opacity var(--dur) var(--ease), transform 400ms var(--ease);
+}
+
+.index-row-media a:hover .index-thumb img {
+  opacity: 1;
+  transform: scale(1.04);
 }
 
 /* ---------- Card rail (horizontal scroll) ---------- */
@@ -2179,21 +2231,35 @@ a.card:hover {
 }
 
 /* ---------- Footer ---------- */
+/* Three quiet groups rather than one busy row: site nav as plain mono text,
+   contact as pills, credit on its own line. Everything a size down from body. */
 .site-footer {
   border-top: 1px solid var(--hairline);
-  padding: 2.25rem 0 3rem;
+  padding: 2rem 0 2.75rem;
   color: var(--text-3);
-  font-size: 0.9rem;
+  font-size: var(--t-sm);
 }
 
 .site-footer .inner {
   width: min(100% - var(--gutter) * 2, var(--wide));
   margin-inline: auto;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  gap: 1.25rem 2rem;
   align-items: center;
-  gap: 0.75rem 1.5rem;
+}
+
+@media (min-width: 760px) {
+  .site-footer .inner {
+    grid-template-columns: auto 1fr;
+  }
+
+  .footer-social {
+    justify-content: flex-end;
+  }
+
+  .footer-credit {
+    grid-column: 1 / -1;
+  }
 }
 
 .site-footer a {
@@ -2205,21 +2271,28 @@ a.card:hover {
   color: var(--accent-bright);
 }
 
-/* Pill links (moved down from the hero) */
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.04em;
+}
+
 .footer-social {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
 .footer-social a {
-  padding: 0.35rem 0.8rem;
+  padding: 0.28rem 0.7rem;
   border-radius: var(--r-full);
   border: 1px solid var(--hairline);
   background: rgba(255, 255, 255, 0.02);
-  font-size: var(--t-sm);
+  font-size: var(--t-xs);
   color: var(--text-2);
-  text-decoration: none;
   transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
     background var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
@@ -2229,6 +2302,14 @@ a.card:hover {
   border-color: var(--accent-ring);
   background: var(--accent-soft);
   transform: translateY(-1px);
+}
+
+.footer-credit {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--text-3);
 }
 
 /* ---------- Motion preferences ---------- */

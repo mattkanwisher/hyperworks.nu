@@ -1,13 +1,18 @@
 <footer class="site-footer">
   <div class="inner">
-    <div class="footer-credit">© {{ now.Year }} {{ .Site.Params.author }}</div>
+    <nav class="footer-nav" aria-label="Footer">
+      {{ range .Site.Menus.main }}
+      <a href="{{ .URL }}">{{ .Name }}</a>
+      {{ end }}
+    </nav>
     <div class="footer-social">
-      <a href="{{ .Site.Params.twitter }}">@kanwisher</a>
+      <a href="{{ .Site.Params.twitter }}">X (Twitter)</a>
       <a href="{{ .Site.Params.github }}">GitHub</a>
       <a href="{{ .Site.Params.linkedin }}">LinkedIn</a>
       <a href="mailto:{{ .Site.Params.email }}">Email</a>
       <a href="{{ .Site.Params.youtube }}">YouTube playlist</a>
       <a href="{{ "index.xml" | relURL }}">RSS</a>
     </div>
+    <div class="footer-credit">© {{ now.Year }} {{ .Site.Params.author }}</div>
   </div>
 </footer>
