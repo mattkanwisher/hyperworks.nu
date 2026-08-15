@@ -430,29 +430,32 @@ main {
   color: var(--accent-bright);
 }
 
-/* ---------- Home: bio in the top-right half, content beside it ---------- */
+/* ---------- Home: bio in the top-right half, content flows around it ----------
+   The bio is floated rather than gridded, so each row of content shrinks
+   beside it and then runs full width once past its bottom edge. Grid and flex
+   containers (cards, section heads, index rows) avoid floats instead of
+   sliding under them, which is what makes this work with block-level cards. */
 @media (min-width: 1000px) {
   .home-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 3.5rem;
-    align-items: start;
+    display: flow-root;
   }
 
   .home-layout .hero-band {
-    grid-column: 2;
-    grid-row: 1;
+    float: right;
+    width: calc(50% - 1.75rem);
+    margin-left: 3.5rem;
   }
 
-  .home-layout .home-writing {
-    grid-column: 1;
-    grid-row: 1;
+  /* Rows need their own formatting context or their bottom hairline runs
+     underneath the floated bio */
+  .home-writing .index-list li {
+    display: flow-root;
   }
 
-  /* Everything past the bio spans the full width again */
-  .home-layout .home-speaking,
+  /* Anything after the bio starts below it */
+  .home-speaking,
   .home-layout .stat-strip {
-    grid-column: 1 / -1;
+    clear: both;
   }
 
   /* Align the first section head with the top of the bio */
@@ -574,15 +577,6 @@ main {
     font-size: clamp(1.25rem, 1.9vw, 1.6rem);
   }
 
-  .home-writing .index-list a {
-    grid-template-columns: 5.5rem minmax(0, 1fr);
-    grid-template-areas: "date title";
-  }
-
-  /* No room for the trailing tag in a half-width column */
-  .home-writing .index-meta {
-    display: none;
-  }
 }
 
 /* Closing band above the footer */
