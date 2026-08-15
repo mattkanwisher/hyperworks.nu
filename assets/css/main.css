@@ -440,9 +440,10 @@ main {
     display: flow-root;
   }
 
+  /* 60/40 split — each side gives up half the 3.5rem gutter */
   .home-layout .hero-band {
     float: right;
-    width: calc(50% - 1.75rem);
+    width: calc(40% - 1.75rem);
     margin-left: 3.5rem;
   }
 
@@ -512,24 +513,18 @@ main {
   margin: 0 0 1.6rem;
 }
 
+/* Scoped with .home-layout so these beat the base rules further down the file,
+   whatever the source order */
 @media (min-width: 1000px) {
-  /* Photo top-right of its column with the kicker beside it; the statement
-     clears the float and takes the column's full width. */
-  .hero-portrait {
-    float: right;
-    margin: 0 0 0.9rem 1.35rem;
+  .home-layout .hero-portrait {
+    margin: 0 0 1.35rem;
   }
 
-  .hero-portrait img {
-    width: 132px;
-  }
-
-  /* The columns sit at ~460px for every viewport past this breakpoint, so the
-     statement takes a fixed size here — vw would only track the window.
-     Sized to keep the whole bio inside the feature card's height. */
-  .hero-statement {
-    clear: right;
-    font-size: 1.75rem;
+  /* The bio column is a fixed ~400px past this breakpoint, so the statement
+     takes a fixed size — vw would only track the window, not the space the
+     type actually has. */
+  .home-layout .hero-statement {
+    font-size: 1.6rem;
   }
 
   /* No trailing padding — the bio has to end above the feature card */
@@ -570,7 +565,8 @@ main {
   .home-writing .feature-card {
     /* Less photo showing per line of copy, so darken the scrim */
     --scrim-mid: 0.8;
-    min-height: 320px;
+    /* Tall enough that the bio beside it never runs past its bottom edge */
+    min-height: 420px;
   }
 
   .home-writing .feature-body h3 {

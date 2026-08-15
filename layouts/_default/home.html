@@ -42,12 +42,12 @@
 
 <div class="wrap-home home-layout">
   <section class="hero-band">
+    <p class="hero-kicker">{{ .Site.Params.author }} — Bangkok</p>
     {{ with .Site.Params.headshot }}
     <div class="hero-portrait">
       <img src="{{ . }}" alt="{{ $.Site.Params.author }}" width="220" height="275">
     </div>
     {{ end }}
-    <p class="hero-kicker">{{ .Site.Params.author }} — Bangkok</p>
     <h1 class="hero-statement">
       Hardware reverse engineering, Go, distributed systems,
       <span class="dim">and open robotics.</span>
