@@ -56,17 +56,13 @@ defaultContentLanguage = "en"
     url = "/speaking/"
     weight = 3
   [[menu.main]]
-    name = "Work"
-    url = "/work/"
-    weight = 4
-  [[menu.main]]
     name = "Open Source"
     url = "/open-source/"
-    weight = 5
+    weight = 4
   [[menu.main]]
     name = "About"
     url = "/about/"
-    weight = 6
+    weight = 5
 
 [outputs]
   home = ["HTML", "RSS"]

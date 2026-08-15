@@ -1,6 +1,8 @@
 ---
 title: About
-description: About Matthew Campbell — software, hardware, speaking.
+description: About Matthew Campbell — distributed systems, Go, hardware reverse engineering, open robotics, and conference speaking.
+aliases:
+  - /work/
 ---
 
 I'm **Matthew Campbell** (@kanwisher), an American engineer based in Bangkok.
@@ -9,13 +11,21 @@ I build things at the intersection of **distributed systems**, **Go**, and incre
 
 ## Background
 
-- **TensorFleet** — open robotics / drone software (current)
-- **Loom Network / CryptoZombies** — Techstars alumni; scaled blockchain education and sidechain tooling
-- **DigitalOcean** — microservices, Prometheus-scale monitoring, distributed timeseries (Vulcan)
-- Earlier: **Thomson Reuters** (Eikon Messenger), **Bloomberg**, Gucci, Cartoon Network
-- Founded **Errplane** and **Langfight**
+**[TensorFleet](https://tensorfleet.net)** *(current)* — open software for robotics and drone fleets: making proprietary hardware usable with open tooling, simulators, and developer experience.
 
-I've spoken at **20+ international conferences** across Go, DevOps, microservices, and blockchain. Talk videos and abstracts live under [Talks](/speaking/).
+**Loom Network / CryptoZombies** — founder, Techstars Winter '18. CryptoZombies became one of the most popular interactive blockchain tutorials; Loom built application-specific sidechains and developer tooling for Ethereum-scale dApps.
+
+**DigitalOcean** — microservices scalability: monitoring and distributed timeseries on top of Prometheus, Kafka, Cassandra, and Kubernetes, including open-source work around **Vulcan**. Talks from this era: *Cloud in your Cloud*, *Distributed Scheduler Hell*, *Scaling to a Million Machines with Prometheus*, *Distributed Timeseries in Go*.
+
+**Earlier** — backend lead on Eikon Messenger at **Thomson Reuters**; engineering at **Bloomberg**, **Gucci**, and **Cartoon Network**; founded **Errplane** and **Langfight**.
+
+## Speaking
+
+I've spoken at **20+ international conferences** across Go, DevOps, microservices, and blockchain — GopherCon, PromCon, microXchg, GothamGo, JSConf.Asia, and Devcon among them. Videos, abstracts, and slides live on the [speaker reel](/speaking/).
+
+## Open source
+
+Accepted upstream contributions to Prometheus, LocalAI, Nomad, CryptoZombies and others, plus my own repositories: **[Open Source](/open-source/)**.
 
 ## Contact
 
@@ -24,13 +34,15 @@ I've spoken at **20+ international conferences** across Go, DevOps, microservice
 - GitHub: [mattkanwisher](https://github.com/mattkanwisher)
 - LinkedIn: [mattcampbell777](https://www.linkedin.com/in/mattcampbell777/)
 
+Available for consulting, technical talks, and workshops — Go, distributed systems, hardware reverse engineering, and robotics software.
+
 ## This site
 
 **hyperworks.nu** replaces **kanwisher.com**. It's a static site (Hugo + Markdown) for:
 
 1. Technical **blog** posts (SEO + long-form versions of Twitter/YouTube material)
 2. **Conference talks** archive
-3. **Work** portfolio
+3. **Open source** work
 4. Future **YouTube** channel hub
 
 All content is Markdown under `content/`. Edit, commit, deploy.
