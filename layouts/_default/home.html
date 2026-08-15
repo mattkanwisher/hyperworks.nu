@@ -87,8 +87,36 @@
   {{ end }}
 
   {{ if gt (len $posts) 1 }}
+  {{ $rest := after 1 $posts }}
+  {{/* params.writingCards in hugo.toml: true = image cards, false = text rows */}}
+  {{ if site.Params.writingCards }}
+  <div class="rail-shell">
+    <ul class="card-rail">
+      {{ range first 8 $rest }}
+      {{ $post := . }}
+      <li>
+        <a class="post-tile" href="{{ $post.RelPermalink }}">
+          {{ with $post.Params.image }}
+          <div class="post-tile-thumb">
+            <img src="{{ . }}" alt="{{ with $post.Params.image_alt }}{{ . }}{{ else }}Thumbnail for {{ $post.Title }}{{ end }}" width="480" height="270" loading="lazy" decoding="async">
+          </div>
+          {{ end }}
+          <div class="post-tile-body">
+            <div class="meta">{{ $post.Date.Format "January 2, 2006" }}</div>
+            <h3>{{ $post.Title }}</h3>
+            {{ with $post.Params.tags }}
+            <div class="tag-row">{{ range first 2 . }}<span class="tag">{{ . }}</span>{{ end }}</div>
+            {{ end }}
+          </div>
+        </a>
+      </li>
+      {{ end }}
+    </ul>
+    <p class="rail-hint meta">Scroll for more →</p>
+  </div>
+  {{ else }}
   <ul class="index-list">
-    {{ range first 4 (after 1 $posts) }}
+    {{ range first 4 $rest }}
     <li>
       <a href="{{ .RelPermalink }}">
         <span class="index-date">{{ .Date.Format "2006 · Jan 02" }}</span>
@@ -98,6 +126,7 @@
     </li>
     {{ end }}
   </ul>
+  {{ end }}
   {{ end }}
 
   </section>
@@ -113,7 +142,7 @@
 
   {{ if $rail }}
   <div class="rail-shell">
-    <ul class="talk-rail">
+    <ul class="card-rail">
       {{ range first 9 $rail }}
       {{ $yt := .Params.youtube | string }}
       <li>

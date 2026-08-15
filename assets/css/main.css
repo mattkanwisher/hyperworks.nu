@@ -966,13 +966,13 @@ a.card:hover {
   }
 }
 
-/* ---------- Talk rail (horizontal scroll) ---------- */
+/* ---------- Card rail (horizontal scroll) ---------- */
 .rail-shell {
   position: relative;
   margin-top: 1.5rem;
 }
 
-.talk-rail {
+.card-rail {
   list-style: none;
   margin: 0;
   padding: 0 0 0.5rem;
@@ -986,16 +986,17 @@ a.card:hover {
   scrollbar-width: none;
 }
 
-.talk-rail::-webkit-scrollbar {
+.card-rail::-webkit-scrollbar {
   display: none;
 }
 
-.talk-rail > li {
+.card-rail > li {
   display: flex;
   scroll-snap-align: start;
 }
 
-.talk-rail .video-card {
+.card-rail .video-card,
+.card-rail .post-tile {
   width: 100%;
 }
 
