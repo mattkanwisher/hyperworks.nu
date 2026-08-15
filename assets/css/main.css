@@ -517,7 +517,12 @@ main {
    whatever the source order */
 @media (min-width: 1000px) {
   .home-layout .hero-portrait {
-    margin: 0 0 1.35rem;
+    float: right;
+    margin: 0 0 1rem 1.35rem;
+  }
+
+  .home-layout .hero-portrait img {
+    width: 132px;
   }
 
   /* The bio column is a fixed ~400px past this breakpoint, so the statement
@@ -565,8 +570,7 @@ main {
   .home-writing .feature-card {
     /* Less photo showing per line of copy, so darken the scrim */
     --scrim-mid: 0.8;
-    /* Tall enough that the bio beside it never runs past its bottom edge */
-    min-height: 420px;
+    min-height: 320px;
   }
 
   .home-writing .feature-body h3 {
