@@ -1,6 +1,6 @@
 {{ define "main" }}
 <div class="wrap-wide">
-  <header class="article-header wrap" style="width:100%;max-width:var(--max);margin-inline:auto;padding:0">
+  <header class="article-header wrap-blog-text">
     <h1>{{ .Title }}</h1>
     {{ with .Content }}
     <div class="lead">{{ . }}</div>
@@ -18,7 +18,7 @@
 
   {{ range $years }}
   {{ $year := . }}
-  <section class="year-group wrap" style="width:100%;max-width:var(--max);margin-inline:auto">
+  <section class="year-group wrap-blog-text">
     <h2>{{ $year }}</h2>
     <ul class="card-list">
       {{ range where $talks "Params.year" $year }}

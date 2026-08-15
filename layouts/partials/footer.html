@@ -4,11 +4,12 @@
       © {{ now.Year }} {{ .Site.Params.author }} ·
       <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>
     </div>
-    <div>
-      <a href="{{ .Site.Params.twitter }}">Twitter</a> ·
-      <a href="{{ .Site.Params.github }}">GitHub</a> ·
-      <a href="{{ .Site.Params.linkedin }}">LinkedIn</a> ·
+    <div class="footer-social">
+      <a href="{{ .Site.Params.twitter }}">Twitter</a>
+      <a href="{{ .Site.Params.github }}">GitHub</a>
+      <a href="{{ .Site.Params.linkedin }}">LinkedIn</a>
       <a href="{{ .Site.Params.youtube }}">YouTube</a>
+      <a href="{{ "index.xml" | relURL }}">RSS</a>
     </div>
   </div>
 </footer>
