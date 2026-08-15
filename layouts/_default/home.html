@@ -65,16 +65,6 @@
       <img src="{{ . }}" alt="{{ $.Site.Params.author }}" width="220" height="275">
     </div>
     {{ end }}
-    <ul class="stat-strip">
-      <li><strong>{{ len $allTalks }}</strong><span>conference talks</span></li>
-      <li><strong>{{ len $videoTalks }}</strong><span>with video</span></li>
-      {{ with $oss }}
-      <li><strong>{{ len .upstream }}</strong><span>upstream projects</span></li>
-      {{ with .loom }}
-      <li><strong>{{ .total_prs }}+</strong><span>merged PRs at Loom</span></li>
-      {{ end }}
-      {{ end }}
-    </ul>
   </div>
 </section>
 
@@ -174,5 +164,16 @@
   </ul>
   <p class="home-more-link"><a href="{{ "speaking/" | relURL }}">All {{ len $allTalks }} talks on the speaker reel →</a></p>
   {{ end }}
+
+  <ul class="stat-strip">
+    <li><strong>{{ len $allTalks }}</strong><span>conference talks</span></li>
+    <li><strong>{{ len $videoTalks }}</strong><span>with video</span></li>
+    {{ with $oss }}
+    <li><strong>{{ len .upstream }}</strong><span>upstream projects</span></li>
+    {{ with .loom }}
+    <li><strong>{{ .total_prs }}+</strong><span>merged open source PRs</span></li>
+    {{ end }}
+    {{ end }}
+  </ul>
 </div>
 {{ end }}

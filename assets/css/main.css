@@ -462,16 +462,13 @@ main.is-home {
   gap: 2rem;
   grid-template-areas:
     "text"
-    "portrait"
-    "stats";
+    "portrait";
 }
 
 @media (min-width: 900px) {
   .hero-inner {
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "text portrait"
-      "stats stats";
+    grid-template-areas: "text portrait";
     align-items: start;
     column-gap: 3.5rem;
   }
@@ -540,14 +537,14 @@ main.is-home {
   border-radius: var(--r-lg);
 }
 
+/* Closing band above the footer */
 .stat-strip {
-  grid-area: stats;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.35rem 3rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1.5rem 2rem;
   list-style: none;
-  margin: 0;
-  padding: 1.75rem 0 0;
+  margin: 4rem 0 0;
+  padding: 2rem 0 0;
   border-top: 1px solid var(--hairline);
 }
 
