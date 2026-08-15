@@ -269,11 +269,6 @@ main {
   padding: 3rem 0 5rem;
 }
 
-/* The home hero band runs to the header's edge */
-main.is-home {
-  padding-top: 0;
-}
-
 .skip-link {
   position: absolute;
   left: 50%;
@@ -435,56 +430,64 @@ main.is-home {
   color: var(--accent-bright);
 }
 
-/* ---------- Home hero band ---------- */
-.hero-band {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(2.75rem, 6vw, 5rem) 0 clamp(1.75rem, 3vw, 2.5rem);
-  margin-bottom: clamp(1rem, 2vw, 1.75rem);
-}
-
-/* Dot grid, faded out toward the bottom right */
-.hero-band::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1.1px);
-  background-size: 26px 26px;
-  -webkit-mask-image: radial-gradient(95% 120% at 8% -10%, #000 0%, transparent 68%);
-  mask-image: radial-gradient(95% 120% at 8% -10%, #000 0%, transparent 68%);
-}
-
-.hero-inner {
-  position: relative;
-  display: grid;
-  gap: 2rem;
-  grid-template-areas:
-    "text"
-    "portrait";
-}
-
-@media (min-width: 900px) {
-  .hero-inner {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "text portrait";
-    align-items: start;
+/* ---------- Home: bio in the top-right half, content beside it ---------- */
+@media (min-width: 1000px) {
+  .home-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 3.5rem;
+    align-items: start;
+  }
+
+  .home-layout .hero-band {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .home-layout .home-writing {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  /* Everything past the bio spans the full width again */
+  .home-layout .home-speaking,
+  .home-layout .stat-strip {
+    grid-column: 1 / -1;
+  }
+
+  /* Align the first section head with the top of the bio */
+  .home-writing > .section-head:first-child {
+    margin-top: 0;
   }
 }
 
-.hero-text {
-  grid-area: text;
-  max-width: 36rem;
+.hero-band {
+  position: relative;
+  display: flow-root;
+  padding: 0 0 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Dot grid, faded out away from the portrait */
+.hero-band::before {
+  content: "";
+  position: absolute;
+  inset: -1.5rem -1rem 0 -1rem;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1.1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(80% 90% at 88% 0%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(80% 90% at 88% 0%, #000 0%, transparent 72%);
 }
 
 .hero-statement {
-  font-size: clamp(2.05rem, 5.2vw, 3.7rem);
-  line-height: 1.04;
-  letter-spacing: -0.042em;
+  position: relative;
+  font-size: clamp(1.95rem, 2.9vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.038em;
   font-weight: 600;
-  margin: 0 0 1.1rem;
-  text-wrap: balance;
+  margin: 0 0 1rem;
+  text-wrap: pretty;
 }
 
 .hero-statement .dim {
@@ -492,26 +495,30 @@ main.is-home {
 }
 
 .hero-sub {
+  position: relative;
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--text-2);
-  max-width: 34rem;
-}
-
-.hero-sub a {
-  color: var(--text);
 }
 
 .hero-portrait {
-  grid-area: portrait;
   position: relative;
-  justify-self: start;
+  /* Shrink-wrap the image, or the offset frame spans the whole column */
+  width: max-content;
+  margin: 0 0 1.6rem;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1000px) {
+  /* Photo top-right of its column with the kicker beside it; the statement
+     clears the float and takes the column's full width. */
   .hero-portrait {
-    justify-self: end;
+    float: right;
+    margin: 0 0 1.15rem 1.35rem;
+  }
+
+  .hero-statement {
+    clear: right;
   }
 }
 
@@ -519,21 +526,49 @@ main.is-home {
   position: relative;
   z-index: 1;
   display: block;
-  width: clamp(140px, 17vw, 210px);
+  width: clamp(120px, 13vw, 168px);
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: var(--r-lg);
   box-shadow: 0 0 0 1px var(--hairline-strong), var(--shadow-3);
 }
 
-/* Offset hairline frame — a printed-plate feel behind the portrait */
+/* Offset hairline frame, thrown down-left so it never overflows the column */
 .hero-portrait::after {
   content: "";
   position: absolute;
   z-index: 0;
-  inset: 15px -15px -15px 15px;
+  inset: 14px 14px -14px -14px;
   border: 1px solid var(--accent-ring);
   border-radius: var(--r-lg);
+}
+
+.hero-kicker {
+  position: relative;
+}
+
+/* The writing column is half width on large screens — give the card and rows
+   proportions that suit it */
+@media (min-width: 1000px) {
+  .home-writing .feature-card {
+    /* Less photo showing per line of copy, so darken the scrim */
+    --scrim-mid: 0.8;
+    min-height: 320px;
+  }
+
+  .home-writing .feature-body h3 {
+    font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+  }
+
+  .home-writing .index-list a {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    grid-template-areas: "date title";
+  }
+
+  /* No room for the trailing tag in a half-width column */
+  .home-writing .index-meta {
+    display: none;
+  }
 }
 
 /* Closing band above the footer */
@@ -747,8 +782,8 @@ a.card:hover {
   background: linear-gradient(
     185deg,
     rgba(6, 7, 9, 0.12) 0%,
-    rgba(6, 7, 9, 0.58) 44%,
-    rgba(6, 7, 9, 0.95) 90%
+    rgba(6, 7, 9, var(--scrim-mid, 0.58)) 44%,
+    rgba(6, 7, 9, 0.96) 90%
   );
 }
 

@@ -40,28 +40,25 @@
 {{ $lead := index $posts 0 }}
 {{ $oss := hugo.Data.opensource }}
 
-<section class="hero-band">
-  <div class="hero-inner wrap-home">
-    <div class="hero-text">
-      <p class="hero-kicker">{{ .Site.Params.author }} — Bangkok</p>
-      <h1 class="hero-statement">
-        Hardware reverse engineering, Go, distributed systems,
-        <span class="dim">and open robotics.</span>
-      </h1>
-      <p class="hero-sub">
-        Building <a href="https://tensorfleet.net">TensorFleet</a>.
-        Previously DigitalOcean, Loom Network / CryptoZombies, Bloomberg, Thomson Reuters.
-      </p>
-    </div>
+<div class="wrap-home home-layout">
+  <section class="hero-band">
     {{ with .Site.Params.headshot }}
     <div class="hero-portrait">
       <img src="{{ . }}" alt="{{ $.Site.Params.author }}" width="220" height="275">
     </div>
     {{ end }}
-  </div>
-</section>
+    <p class="hero-kicker">{{ .Site.Params.author }} — Bangkok</p>
+    <h1 class="hero-statement">
+      Hardware reverse engineering, Go, distributed systems,
+      <span class="dim">and open robotics.</span>
+    </h1>
+    <p class="hero-sub">
+      Building <a href="https://tensorfleet.net">TensorFleet</a>.
+      Previously DigitalOcean, Loom Network / CryptoZombies, Bloomberg, Thomson Reuters.
+    </p>
+  </section>
 
-<div class="wrap-home">
+  <section class="home-writing">
   <div class="section-head">
     <div class="section-head-titles">
       <span class="section-index">01</span>
@@ -103,6 +100,9 @@
   </ul>
   {{ end }}
 
+  </section>
+
+  <section class="home-speaking">
   <div class="section-head">
     <div class="section-head-titles">
       <span class="section-index">02</span>
@@ -157,6 +157,7 @@
   </ul>
   <p class="home-more-link"><a href="{{ "speaking/" | relURL }}">All {{ len $allTalks }} talks on the speaker reel →</a></p>
   {{ end }}
+  </section>
 
   <ul class="stat-strip">
     <li><strong>{{ len $allTalks }}</strong><span>conference talks</span></li>
