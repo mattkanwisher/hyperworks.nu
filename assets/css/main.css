@@ -516,13 +516,10 @@ main {
 /* Scoped with .home-layout so these beat the base rules further down the file,
    whatever the source order */
 @media (min-width: 1000px) {
+  /* Right-aligned in its column, on its own line — the statement runs the full
+     column width underneath rather than wrapping around the photo */
   .home-layout .hero-portrait {
-    float: right;
-    margin: 0 0 1rem 1.35rem;
-  }
-
-  .home-layout .hero-portrait img {
-    width: 132px;
+    margin: 0 0 1.35rem auto;
   }
 
   /* The bio column is a fixed ~400px past this breakpoint, so the statement
@@ -570,7 +567,8 @@ main {
   .home-writing .feature-card {
     /* Less photo showing per line of copy, so darken the scrim */
     --scrim-mid: 0.8;
-    min-height: 320px;
+    /* Matches the stacked bio's height, so neither column leaves a hole */
+    min-height: 420px;
   }
 
   .home-writing .feature-body h3 {
