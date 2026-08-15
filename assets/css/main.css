@@ -464,7 +464,7 @@ main {
 .hero-band {
   position: relative;
   display: flow-root;
-  padding: 0 0 1.5rem;
+  padding: 0 0 1rem;
   margin-bottom: 1.5rem;
 }
 
@@ -482,8 +482,8 @@ main {
 
 .hero-statement {
   position: relative;
-  font-size: clamp(1.95rem, 2.9vw, 2.5rem);
-  line-height: 1.1;
+  font-size: clamp(1.8rem, 4.2vw, 2.4rem);
+  line-height: 1.08;
   letter-spacing: -0.038em;
   font-weight: 600;
   margin: 0 0 1rem;
@@ -497,7 +497,7 @@ main {
 .hero-sub {
   position: relative;
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.95rem;
   line-height: 1.6;
   color: var(--text-2);
 }
@@ -514,11 +514,25 @@ main {
      clears the float and takes the column's full width. */
   .hero-portrait {
     float: right;
-    margin: 0 0 1.15rem 1.35rem;
+    margin: 0 0 0.9rem 1.35rem;
   }
 
+  .hero-portrait img {
+    width: 132px;
+  }
+
+  /* The columns sit at ~460px for every viewport past this breakpoint, so the
+     statement takes a fixed size here — vw would only track the window.
+     Sized to keep the whole bio inside the feature card's height. */
   .hero-statement {
     clear: right;
+    font-size: 1.75rem;
+  }
+
+  /* No trailing padding — the bio has to end above the feature card */
+  .home-layout .hero-band {
+    padding-bottom: 0;
+    margin-bottom: 0;
   }
 }
 
