@@ -1,24 +1,19 @@
 {{ define "main" }}
 <div class="wrap">
-  <header class="article-header">
-    <h1>{{ .Title }}</h1>
+  <header class="page-head">
+    <p class="hero-kicker">{{ len .Pages }} entries</p>
+    <h1 class="page-title">{{ .Title }}</h1>
     {{ with .Content }}
-    <div class="lead">{{ . }}</div>
+    <div class="lead page-head-lead">{{ . }}</div>
     {{ end }}
   </header>
-  <ul class="card-list">
+  <ul class="index-list">
     {{ range .Pages.ByDate.Reverse }}
     <li>
-      <a class="card" href="{{ .RelPermalink }}">
-        <h3>{{ .Title }}</h3>
-        <div class="meta">
-          {{ with .Date }}{{ .Format "2006-01-02" }}{{ end }}
-          {{ with .Params.event }} · {{ . }}{{ end }}
-        </div>
-        {{ with .Description }}<p>{{ . }}</p>{{ else }}{{ with .Summary }}<p>{{ . | plainify | truncate 140 }}</p>{{ end }}{{ end }}
-        {{ if .Params.youtube }}
-        <div class="tag-row"><span class="tag video">video</span></div>
-        {{ end }}
+      <a href="{{ .RelPermalink }}">
+        <span class="index-date">{{ with .Date }}{{ .Format "2006 · Jan 02" }}{{ end }}</span>
+        <span class="index-title">{{ .Title }}</span>
+        {{ with .Params.event }}<span class="index-meta">{{ . }}</span>{{ end }}
       </a>
     </li>
     {{ end }}

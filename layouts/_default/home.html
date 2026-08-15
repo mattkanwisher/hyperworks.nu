@@ -1,12 +1,14 @@
 {{ define "main" }}
 {{/*
-  Homepage featured: Go / systems / DevOps videos (not blockchain).
-  Newest non-crypto first; remaining video talks listed below.
+  Talk ordering: Go / systems / DevOps videos lead the rail (not blockchain);
+  remaining video talks follow. Talks without video fill the index below.
 */}}
 {{ $cryptoTags := slice "blockchain" "ethereum" "loom" "plasma" }}
+{{ $allTalks := where .Site.RegularPages "Section" "talks" }}
 {{ $videoTalks := slice }}
+{{ $noVideo := slice }}
 {{ $systemsVideo := slice }}
-{{ range (where .Site.RegularPages "Section" "talks").ByDate.Reverse }}
+{{ range $allTalks.ByDate.Reverse }}
   {{ if .Params.youtube }}
     {{ $videoTalks = $videoTalks | append . }}
     {{ $isCrypto := false }}
@@ -20,38 +22,33 @@
     {{ if not $isCrypto }}
       {{ $systemsVideo = $systemsVideo | append . }}
     {{ end }}
+  {{ else }}
+    {{ $noVideo = $noVideo | append . }}
   {{ end }}
 {{ end }}
-{{ $featured := slice }}
-{{ range $systemsVideo }}
-  {{ if lt (len $featured) 3 }}
-    {{ $title := .Title }}
-    {{ $dup := false }}
-    {{ range $featured }}
-      {{ if eq .Title $title }}{{ $dup = true }}{{ end }}
-    {{ end }}
-    {{ if not $dup }}{{ $featured = $featured | append . }}{{ end }}
-  {{ end }}
-{{ end }}
-{{ $more := slice }}
+{{/* Rail: systems videos first, then the rest, no duplicates */}}
+{{ $rail := $systemsVideo }}
 {{ range $v := $videoTalks }}
-  {{ $inFeatured := false }}
-  {{ range $f := $featured }}
-    {{ if eq $f.RelPermalink $v.RelPermalink }}{{ $inFeatured = true }}{{ end }}
+  {{ $seen := false }}
+  {{ range $r := $rail }}
+    {{ if eq $r.RelPermalink $v.RelPermalink }}{{ $seen = true }}{{ end }}
   {{ end }}
-  {{ if not $inFeatured }}{{ $more = $more | append $v }}{{ end }}
+  {{ if not $seen }}{{ $rail = $rail | append $v }}{{ end }}
 {{ end }}
 
-<div class="wrap wrap-home home-compact">
-  <section class="hero hero-compact">
-    {{ with .Site.Params.headshot }}
-    <img src="{{ . }}" alt="{{ $.Site.Params.author }}" width="104" height="128">
-    {{ end }}
-    <div>
-      <p class="eyebrow">Engineer · Bangkok</p>
-      <h1>Matthew Campbell</h1>
-      <p class="lead">
-        Hardware reverse engineering, Go, distributed systems, and open robotics.
+{{ $posts := (where .Site.RegularPages "Section" "blog").ByDate.Reverse }}
+{{ $lead := index $posts 0 }}
+{{ $oss := hugo.Data.opensource }}
+
+<section class="hero-band">
+  <div class="hero-inner wrap-home">
+    <div class="hero-text">
+      <p class="hero-kicker">{{ .Site.Params.author }} — Bangkok</p>
+      <h1 class="hero-statement">
+        Hardware reverse engineering, Go, distributed systems,
+        <span class="dim">and open robotics.</span>
+      </h1>
+      <p class="hero-sub">
         Building <a href="https://tensorfleet.net">TensorFleet</a>.
         Previously DigitalOcean, Loom Network / CryptoZombies, Bloomberg, Thomson Reuters.
       </p>
@@ -63,83 +60,119 @@
         <a href="{{ .Site.Params.youtube }}">YouTube playlist</a>
       </div>
     </div>
-  </section>
+    {{ with .Site.Params.headshot }}
+    <div class="hero-portrait">
+      <img src="{{ . }}" alt="{{ $.Site.Params.author }}" width="220" height="275">
+    </div>
+    {{ end }}
+    <ul class="stat-strip">
+      <li><strong>{{ len $allTalks }}</strong><span>conference talks</span></li>
+      <li><strong>{{ len $videoTalks }}</strong><span>with video</span></li>
+      {{ with $oss }}
+      <li><strong>{{ len .upstream }}</strong><span>upstream projects</span></li>
+      {{ with .loom }}
+      <li><strong>{{ .total_prs }}+</strong><span>merged PRs at Loom</span></li>
+      {{ end }}
+      {{ end }}
+    </ul>
+  </div>
+</section>
 
-  {{/* Blog first, then talks — both compact so talks stay on first screen */}}
-  <div class="section-head section-head-compact">
-    <h2>From the blog</h2>
+<div class="wrap-home">
+  <div class="section-head">
+    <div class="section-head-titles">
+      <span class="section-index">01</span>
+      <h2>Writing</h2>
+    </div>
     <a href="{{ "blog/" | relURL }}">All posts →</a>
   </div>
-  <ul class="blog-card-list home-blog-list">
-    {{ $posts := where .Site.RegularPages "Section" "blog" }}
-    {{ range first 3 $posts.ByDate.Reverse }}
-    {{ $post := . }}
+
+  {{ with $lead }}
+  <a class="feature-card" href="{{ .RelPermalink }}">
+    {{ with .Params.image }}
+    <div class="feature-media">
+      <img src="{{ . }}" alt="{{ with $lead.Params.image_alt }}{{ . }}{{ else }}Thumbnail for {{ $lead.Title }}{{ end }}" width="1600" height="900" fetchpriority="high">
+    </div>
+    {{ end }}
+    <div class="feature-body">
+      <p class="feature-kicker">
+        <span class="feature-flag">Latest</span>
+        <span class="meta">{{ .Date.Format "January 2, 2006" }}</span>
+      </p>
+      <h3>{{ .Title }}</h3>
+      {{ with .Description }}<p class="feature-desc">{{ . }}</p>{{ end }}
+      <span class="feature-cta">Read the post <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+  {{ end }}
+
+  {{ if gt (len $posts) 1 }}
+  <ul class="index-list">
+    {{ range first 4 (after 1 $posts) }}
     <li>
-      <a class="blog-card" href="{{ $post.RelPermalink }}">
-        {{ with $post.Params.image }}
-        <div class="blog-card-thumb">
-          <img src="{{ . }}" alt="{{ with $post.Params.image_alt }}{{ . }}{{ else }}Thumbnail for {{ $post.Title }}{{ end }}" width="480" height="270" loading="lazy" decoding="async">
-        </div>
-        {{ end }}
-        <div class="blog-card-body">
-          <h3>{{ $post.Title }}</h3>
-          <div class="meta">{{ $post.Date.Format "2006-01-02" }}</div>
-          {{ with $post.Description }}<p>{{ . | truncate 100 }}</p>{{ end }}
-        </div>
+      <a href="{{ .RelPermalink }}">
+        <span class="index-date">{{ .Date.Format "2006 · Jan 02" }}</span>
+        <span class="index-title">{{ .Title }}</span>
+        {{ with .Params.tags }}<span class="index-meta">{{ index . 0 }}</span>{{ end }}
       </a>
     </li>
     {{ end }}
   </ul>
+  {{ end }}
 
-  <div class="section-head section-head-compact">
-    <h2>Talks with video</h2>
+  <div class="section-head">
+    <div class="section-head-titles">
+      <span class="section-index">02</span>
+      <h2>Speaking</h2>
+    </div>
     <a href="{{ "speaking/" | relURL }}">Speaker reel →</a>
   </div>
 
-  {{ if $featured }}
-  <div class="video-grid video-grid-home">
-    {{ range $featured }}
-    {{ $yt := .Params.youtube | string }}
-    <a class="video-card" href="{{ .RelPermalink }}">
-      <div class="video-thumb">
-        <img
-          src="https://i.ytimg.com/vi/{{ $yt }}/mqdefault.jpg"
-          alt="Video thumbnail: {{ .Title }}"
-          width="320"
-          height="180"
-          loading="lazy"
-          decoding="async">
-        <span class="play-badge" aria-hidden="true">▶</span>
-      </div>
-      <div class="video-card-body">
-        <h3>{{ .Title }}</h3>
-        <div class="meta">
-          {{ with .Params.event }}{{ . }}{{ end }}
-          {{ with .Params.year }} · {{ . }}{{ end }}
-        </div>
-      </div>
-    </a>
-    {{ end }}
+  {{ if $rail }}
+  <div class="rail-shell">
+    <ul class="talk-rail">
+      {{ range first 9 $rail }}
+      {{ $yt := .Params.youtube | string }}
+      <li>
+        <a class="video-card" href="{{ .RelPermalink }}">
+          <div class="video-thumb">
+            <img
+              src="https://i.ytimg.com/vi/{{ $yt }}/mqdefault.jpg"
+              alt="Video thumbnail: {{ .Title }}"
+              width="320"
+              height="180"
+              loading="lazy"
+              decoding="async">
+            <span class="play-badge" aria-hidden="true">▶</span>
+          </div>
+          <div class="video-card-body">
+            <h3>{{ .Title }}</h3>
+            <div class="meta">
+              {{ with .Params.event }}{{ . }}{{ end }}
+              {{ with .Params.year }} · {{ . }}{{ end }}
+            </div>
+          </div>
+        </a>
+      </li>
+      {{ end }}
+    </ul>
+    <p class="rail-hint meta">Scroll for more →</p>
   </div>
   {{ end }}
 
-  {{ if $more }}
-  <ul class="talk-link-list talk-link-list-home">
-    {{ range first 8 $more }}
+  {{ if $noVideo }}
+  <ul class="index-list">
+    {{ range first 6 $noVideo }}
     <li>
       <a href="{{ .RelPermalink }}">
-        <span class="talk-link-title">{{ .Title }}</span>
-        <span class="meta">
-          {{ with .Params.event }}{{ . }}{{ end }}
-          {{ with .Params.year }} · {{ . }}{{ end }}
-        </span>
+        <span class="index-date">{{ with .Params.year }}{{ . }}{{ else }}{{ .Date.Format "2006" }}{{ end }}</span>
+        <span class="index-title">{{ .Title }}</span>
+        {{ with .Params.event }}<span class="index-meta">{{ . }}</span>{{ end }}
       </a>
     </li>
     {{ end }}
   </ul>
-  {{ if gt (len $more) 8 }}
-  <p class="home-more-link muted"><a href="{{ "speaking/" | relURL }}">All talks on the speaker reel →</a></p>
-  {{ end }}
+  <p class="home-more-link"><a href="{{ "speaking/" | relURL }}">All {{ len $allTalks }} talks on the speaker reel →</a></p>
   {{ end }}
 </div>
 {{ end }}

@@ -1,10 +1,8 @@
 {{ define "main" }}
 <article class="wrap">
-  <header class="article-header">
-    <h1>{{ .Title }}</h1>
-    {{ with .Date }}
-    <div class="meta">{{ .Format "January 2, 2006" }}</div>
-    {{ end }}
+  <header class="page-head">
+    {{ with .Date }}<p class="hero-kicker">{{ .Format "January 2, 2006" }}</p>{{ end }}
+    <h1 class="page-title">{{ .Title }}</h1>
   </header>
   <div class="article-content">
     {{ .Content }}

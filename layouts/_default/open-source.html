@@ -1,8 +1,9 @@
 {{ define "main" }}
 {{ $data := hugo.Data.opensource }}
 <article class="wrap wrap-wide oss-page">
-  <header class="article-header">
-    <h1>{{ .Title }}</h1>
+  <header class="page-head">
+    <p class="hero-kicker">{{ len $data.upstream }} upstream projects · {{ len $data.personal }} personal repos</p>
+    <h1 class="page-title">{{ .Title }}</h1>
     <p class="lead oss-lead">
       Accepted pull requests on public repos, ranked by project size — plus top personal projects.
       GitHub: <a href="https://github.com/mattkanwisher">mattkanwisher</a>
@@ -11,7 +12,10 @@
 
   <section class="oss-section" aria-labelledby="oss-upstream">
     <div class="section-head">
-      <h2 id="oss-upstream">Upstream contributions</h2>
+      <div class="section-head-titles">
+        <span class="section-index">01</span>
+        <h2 id="oss-upstream">Upstream contributions</h2>
+      </div>
     </div>
     <p class="oss-section-intro muted">Merged PRs outside my own account. Larger projects first.</p>
 
@@ -68,7 +72,7 @@
   <section class="oss-section oss-loom" aria-labelledby="oss-loom">
     <div class="oss-loom-banner">
       <div class="oss-loom-banner-text">
-        <p class="oss-loom-eyebrow">Co-founder · Techstars</p>
+        <p class="oss-loom-eyebrow">02 · Co-founder · Techstars</p>
         <h2 id="oss-loom">{{ .title }}</h2>
         <p class="oss-loom-blurb">{{ .blurb }}</p>
         <div class="oss-loom-stats">
@@ -123,7 +127,10 @@
   {{ with $data.other }}
   <section class="oss-section" aria-labelledby="oss-other">
     <div class="section-head">
-      <h2 id="oss-other">Other accepted work</h2>
+      <div class="section-head-titles">
+        <span class="section-index">03</span>
+        <h2 id="oss-other">Other accepted work</h2>
+      </div>
     </div>
     <ul class="oss-other-list">
       {{ range . }}
@@ -149,7 +156,10 @@
 
   <section class="oss-section" aria-labelledby="oss-personal">
     <div class="section-head">
-      <h2 id="oss-personal">Top 10 personal projects</h2>
+      <div class="section-head-titles">
+        <span class="section-index">04</span>
+        <h2 id="oss-personal">Top 10 personal projects</h2>
+      </div>
     </div>
     <p class="oss-section-intro muted">
       Under <a href="https://github.com/mattkanwisher">github.com/mattkanwisher</a>, ordered by stars (with active RE work mixed in).

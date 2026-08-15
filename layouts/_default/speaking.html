@@ -14,8 +14,8 @@
 <div class="wrap-wide speaking-page">
   <header class="speaking-hero">
     <div class="speaking-hero-text">
-      <p class="eyebrow">Conference speaking</p>
-      <h1>{{ .Title }}</h1>
+      <p class="hero-kicker">Conference speaking · {{ len $all }} talks</p>
+      <h1 class="page-title">{{ .Title }}</h1>
       {{ with .Content }}
       <div class="lead speaking-intro">{{ . }}</div>
       {{ end }}
@@ -33,7 +33,10 @@
   </header>
 
   <div class="section-head">
-    <h2>Talks with video <span class="count">{{ len $withVideo }}</span></h2>
+    <div class="section-head-titles">
+      <span class="section-index">01</span>
+      <h2>Talks with video <span class="count">{{ len $withVideo }}</span></h2>
+    </div>
   </div>
   <p class="muted speaking-hint">Click a thumbnail to watch on YouTube.</p>
 
@@ -77,18 +80,19 @@
 
   {{ if $without }}
   <div class="section-head">
-    <h2>Other talks <span class="count">{{ len $without }}</span></h2>
+    <div class="section-head-titles">
+      <span class="section-index">02</span>
+      <h2>Other talks <span class="count">{{ len $without }}</span></h2>
+    </div>
   </div>
   <p class="muted speaking-hint">No public video on file yet — details and slides where available.</p>
-  <ul class="talk-link-list">
+  <ul class="index-list">
     {{ range $without }}
     <li>
       <a href="{{ .RelPermalink }}">
-        <span class="talk-link-title">{{ .Title }}</span>
-        <span class="meta">
-          {{ with .Params.event }}{{ . }}{{ end }}
-          {{ with .Params.year }} · {{ . }}{{ end }}
-        </span>
+        <span class="index-date">{{ with .Params.year }}{{ . }}{{ else }}{{ .Date.Format "2006" }}{{ end }}</span>
+        <span class="index-title">{{ .Title }}</span>
+        {{ with .Params.event }}<span class="index-meta">{{ . }}</span>{{ end }}
       </a>
     </li>
     {{ end }}

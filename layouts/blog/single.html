@@ -1,19 +1,38 @@
 {{ define "main" }}
 <article class="post-article">
-  <header class="article-header wrap-blog-text">
+  <header class="post-header">
+    <p class="hero-kicker"><a href="{{ "blog/" | relURL }}">Blog</a></p>
     <h1>{{ .Title }}</h1>
-    <div class="meta">{{ .Date.Format "January 2, 2006" }}</div>
-    {{ with .Params.tags }}
-    <div class="tag-row">{{ range . }}<span class="tag">{{ . }}</span>{{ end }}</div>
-    {{ end }}
+    {{ with .Description }}<p class="lead post-standfirst">{{ . }}</p>{{ end }}
   </header>
+
   {{ with .Params.image }}
   <figure class="post-hero">
     <img src="{{ . }}" alt="{{ with $.Params.image_alt }}{{ . }}{{ else }}Header image for {{ $.Title }}{{ end }}" width="1600" height="900" fetchpriority="high">
   </figure>
   {{ end }}
-  <div class="article-content wrap-blog-text">
-    {{ .Content }}
+
+  <div class="post-shell">
+    <aside class="post-aside">
+      <div class="post-aside-block">
+        <span class="post-aside-label">Published</span>
+        <span class="post-aside-value">{{ .Date.Format "January 2, 2006" }}</span>
+      </div>
+      <div class="post-aside-block">
+        <span class="post-aside-label">Reading time</span>
+        <span class="post-aside-value">{{ .ReadingTime }} min</span>
+      </div>
+      {{ with .Params.tags }}
+      <div class="post-aside-block">
+        <span class="post-aside-label">Tags</span>
+        <div class="tag-row">{{ range . }}<span class="tag">{{ . }}</span>{{ end }}</div>
+      </div>
+      {{ end }}
+      <a class="post-aside-back" href="{{ "blog/" | relURL }}"><span aria-hidden="true">←</span> All posts</a>
+    </aside>
+    <div class="article-content">
+      {{ .Content }}
+    </div>
   </div>
 </article>
 {{ end }}

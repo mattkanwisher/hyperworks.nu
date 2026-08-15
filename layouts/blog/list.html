@@ -1,45 +1,77 @@
 {{ define "main" }}
+{{ $posts := .Pages.ByDate.Reverse }}
+{{ $lead := "" }}
+{{ if gt (len $posts) 0 }}{{ $lead = index $posts 0 }}{{ end }}
 <div class="wrap-blog-page">
-  <header class="article-header wrap-blog-text">
+  <header class="page-head">
+    <p class="hero-kicker">{{ len $posts }} posts</p>
     <h1>{{ .Title }}</h1>
     {{ with .Content }}
-    <div class="lead">{{ . }}</div>
+    <div class="lead page-head-lead">{{ . }}</div>
     {{ end }}
   </header>
-  <ul class="blog-card-list">
-    {{ range .Pages.ByDate.Reverse }}
+
+  {{ with $lead }}
+  <a class="feature-card" href="{{ .RelPermalink }}">
+    {{ with .Params.image }}
+    <div class="feature-media">
+      <img src="{{ . }}" alt="{{ with $lead.Params.image_alt }}{{ . }}{{ else }}Thumbnail for {{ $lead.Title }}{{ end }}" width="1600" height="900" fetchpriority="high">
+    </div>
+    {{ end }}
+    <div class="feature-body">
+      <p class="feature-kicker">
+        <span class="feature-flag">Latest</span>
+        <span class="meta">{{ .Date.Format "January 2, 2006" }}</span>
+      </p>
+      <h2>{{ .Title }}</h2>
+      {{ with .Description }}<p class="feature-desc">{{ . }}</p>{{ end }}
+      <span class="feature-cta">Read the post <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+  {{ end }}
+
+  {{ if gt (len $posts) 1 }}
+  <ul class="post-grid">
+    {{ range after 1 $posts }}
     {{ $post := . }}
     <li>
-      <a class="blog-card" href="{{ $post.RelPermalink }}">
+      <a class="post-tile" href="{{ $post.RelPermalink }}">
         {{ with $post.Params.image }}
-        <div class="blog-card-thumb">
+        <div class="post-tile-thumb">
           <img src="{{ . }}" alt="{{ with $post.Params.image_alt }}{{ . }}{{ else }}Thumbnail for {{ $post.Title }}{{ end }}" width="960" height="540" loading="lazy" decoding="async">
         </div>
         {{ end }}
-        <div class="blog-card-body">
-          <h3>{{ $post.Title }}</h3>
+        <div class="post-tile-body">
           <div class="meta">{{ $post.Date.Format "January 2, 2006" }}</div>
-          {{ with $post.Description }}<p>{{ . }}</p>{{ else }}{{ with $post.Summary }}<p>{{ . | plainify | truncate 160 }}</p>{{ end }}{{ end }}
+          <h3>{{ $post.Title }}</h3>
+          {{ with $post.Description }}<p>{{ . }}</p>{{ else }}{{ with $post.Summary }}<p>{{ . | plainify | truncate 140 }}</p>{{ end }}{{ end }}
           {{ with $post.Params.tags }}
-          <div class="tag-row">{{ range . }}<span class="tag">{{ . }}</span>{{ end }}</div>
+          <div class="tag-row">{{ range first 4 . }}<span class="tag">{{ . }}</span>{{ end }}</div>
           {{ end }}
         </div>
       </a>
     </li>
     {{ end }}
   </ul>
+  {{ end }}
 
   {{ with hugo.Data.medium_posts }}
   <section class="old-blog-posts">
-    <h2>Old blog posts</h2>
+    <div class="section-head">
+      <div class="section-head-titles">
+        <span class="section-index">Archive</span>
+        <h2>Old blog posts</h2>
+      </div>
+    </div>
     <p class="muted old-blog-lead">Articles I published on <a href="https://medium.com/@kanwisher">Medium</a> (including Loom Network).</p>
-    <ul class="old-blog-list">
+    <ul class="index-list">
       {{ range . }}
       <li>
-        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a>
-        {{ with .date }}
-        <span class="meta">{{ . }}</span>
-        {{ end }}
+        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+          {{ with .date }}<span class="index-date">{{ . }}</span>{{ end }}
+          <span class="index-title">{{ .title }}</span>
+          <span class="index-meta">Medium</span>
+        </a>
       </li>
       {{ end }}
     </ul>
