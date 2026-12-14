@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ $data := hugo.Data.opensource }}
+{{ $data := site.Data.opensource }}
 <article class="wrap wrap-wide oss-page">
   <header class="page-head">
     <p class="hero-kicker">{{ len $data.upstream }} upstream projects · {{ len $data.personal }} personal repos</p>
