@@ -7,11 +7,13 @@ aliases:
 
 I'm **Matthew Campbell** (@kanwisher), an American engineer based in Bangkok.
 
-I build things at the intersection of **distributed systems**, **Go**, and increasingly **hardware reverse engineering** and **open robotics**. I'm founder of [TensorFleet](https://tensorfleet.net), working on open software for drone fleets.
+I'm building [FabPlane](https://fabplane.com), AI tools for designing printed circuit boards in KiCad and getting hardware prototypes made faster. I also work on firmware reverse engineering, Go, and distributed systems.
 
 ## Background
 
-**[TensorFleet](https://tensorfleet.net)** *(current)* — open software for robotics and drone fleets: making proprietary hardware usable with open tooling, simulators, and developer experience.
+**[FabPlane](https://fabplane.com)** *(current)* — AI-assisted PCB design and rapid hardware prototyping.
+
+**[TensorFleet](https://tensorfleet.net)** — open software for robotics and drone fleets: making proprietary hardware usable with open tooling, simulators, and developer experience.
 
 **Loom Network / CryptoZombies** — founder, Techstars Winter '18. CryptoZombies became one of the most popular interactive blockchain tutorials; Loom built application-specific sidechains and developer tooling for Ethereum-scale dApps.
 
