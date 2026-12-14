@@ -7,11 +7,11 @@ aliases:
 
 I'm **Matthew Campbell** (@kanwisher), an American engineer based in Bangkok.
 
-I'm building [FabPlane](https://fabplane.com), AI tools for designing printed circuit boards in KiCad and getting hardware prototypes made faster. I also work on firmware reverse engineering, Go, and distributed systems.
+I'm building [fabPlane](https://fabplane.com), AI tools for designing printed circuit boards in KiCad and getting hardware prototypes made faster. I also work on firmware reverse engineering, Go, and distributed systems.
 
 ## Background
 
-**[FabPlane](https://fabplane.com)** *(current)* — AI-assisted PCB design and rapid hardware prototyping.
+**[fabPlane](https://fabplane.com)** *(current)* — AI-assisted PCB design and rapid hardware prototyping.
 
 **[TensorFleet](https://tensorfleet.net)** — open software for robotics and drone fleets: making proprietary hardware usable with open tooling, simulators, and developer experience.
 
