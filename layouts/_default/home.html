@@ -38,7 +38,7 @@
 
 {{ $posts := (where .Site.RegularPages "Section" "blog").ByDate.Reverse }}
 {{ $lead := index $posts 0 }}
-{{ $oss := hugo.Data.opensource }}
+{{ $oss := site.Data.opensource }}
 
 <div class="wrap-home home-layout">
   <section class="hero-band">
