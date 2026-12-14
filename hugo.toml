@@ -17,7 +17,7 @@ defaultContentLanguage = "en"
 [params]
   # Home page "Writing" section: true = image cards in a rail, false = text rows
   writingCards = false
-  description = "Personal site of Matthew Campbell — hardware reverse engineering, Go, distributed systems, public speaking, and FabPlane."
+  description = "Personal site of Matthew Campbell — hardware reverse engineering, Go, distributed systems, public speaking, and fabPlane."
   author = "Matthew Campbell"
   email = "hyper@hyperworks.nu"
   twitter = "https://twitter.com/kanwisher"
